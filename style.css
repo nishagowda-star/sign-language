@@ -1,0 +1,555 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    background: #101c35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #40d6bc;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+
+.navbar nav a:hover {
+    color: #40d6bc;
+}
+
+.hero {
+    min-height: 440px;
+    padding: 75px 10%;
+    background: linear-gradient(120deg, #101c35, #203d62);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #16a991;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero .tag {
+    color: #40d6bc;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #40d6bc;
+}
+
+.hero-content > p:not(.tag) {
+    line-height: 1.8;
+    color: #d6deea;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #40d6bc;
+    color: #102039;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    min-width: 230px;
+}
+
+.hand-icon {
+    font-size: 85px;
+    margin-bottom: 15px;
+}
+
+.hero-card h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.hero-card p {
+    color: #b9d1dd;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: white;
+    padding: 30px 10%;
+    text-align: center;
+    gap: 20px;
+}
+
+.stats h2 {
+    color: #16a991;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.stats p {
+    color: #667085;
+    font-size: 14px;
+}
+
+.section {
+    padding: 75px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: #667085;
+    line-height: 1.6;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 25px;
+}
+
+.camera-card,
+.output-card,
+.training-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(20,40,70,0.07);
+}
+
+.card-heading,
+.output-heading,
+.trained-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.status {
+    background: #ffe8e8;
+    color: #c03939;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status.active {
+    background: #ddf8ed;
+    color: #087a55;
+}
+
+.camera-area {
+    height: 310px;
+    background: #101c35;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.camera-area video,
+.camera-area canvas {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camera-area canvas {
+    pointer-events: none;
+}
+
+.camera-message {
+    position: absolute;
+    inset: 0;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.camera-message span {
+    font-size: 45px;
+}
+
+.hint {
+    color: #667085;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.camera-buttons,
+.output-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.primary-btn {
+    background: #16a991;
+    color: white;
+}
+
+.secondary-btn {
+    background: #e9eef5;
+    color: #26374e;
+}
+
+.danger-btn {
+    background: #ffe8e8;
+    color: #c03939;
+}
+
+.prediction {
+    background: #edf8f6;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.prediction p {
+    color: #667085;
+    font-size: 14px;
+}
+
+.prediction h1 {
+    font-size: 50px;
+    color: #10947d;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.prediction span {
+    color: #667085;
+    font-size: 12px;
+}
+
+.text-output textarea {
+    width: 100%;
+    height: 150px;
+    resize: vertical;
+    padding: 15px;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+    margin: 15px 0;
+    font-size: 17px;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.output-heading span {
+    font-size: 10px;
+    color: #16a991;
+    font-weight: bold;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.training {
+    background: #edf2f8;
+}
+
+.training-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+.training-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.training-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #e6eaf0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #16a991;
+    transition: width 0.2s;
+}
+
+#sampleProgress {
+    font-size: 13px;
+    color: #667085;
+}
+
+.training-info {
+    background: #f4f8fb;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 30px 0;
+}
+
+.training-info h3 {
+    margin-bottom: 15px;
+}
+
+.training-info ol {
+    padding-left: 20px;
+    line-height: 2;
+    color: #56647a;
+}
+
+.trained-section {
+    border-top: 1px solid #e5e9ef;
+    padding-top: 25px;
+}
+
+.gesture-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.gesture-item {
+    padding: 12px 15px;
+    background: #e5f6f2;
+    color: #087a65;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 25px 18px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(20,40,70,0.05);
+}
+
+.feature-card span {
+    font-size: 35px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 10px;
+}
+
+.feature-card p {
+    color: #667085;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.disclaimer {
+    background: #fff6e4;
+    color: #77551d;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 30px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #101c35;
+    color: white;
+}
+
+footer h2 {
+    color: #40d6bc;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #c5cfdd;
+    font-size: 13px;
+    margin: 8px;
+}
+
+@media(max-width: 850px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: auto;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 55px 7%;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-card {
+        width: 100%;
+    }
+
+    .stats {
+        padding: 25px 5%;
+    }
+
+    .stats p {
+        font-size: 11px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .camera-area {
+        height: 240px;
+    }
+
+    .training-form {
+        flex-direction: column;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-card,
+    .output-card,
+    .training-card {
+        padding: 17px;
+    }
+}

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignSpeak | ISL to Text Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Sign<span>Speak</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#converter">Converter</a>
+        <a href="#training">Train Gestures</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">INDIAN SIGN LANGUAGE TECHNOLOGY</p>
+        <h1>Bridging Communication<br>
+            Through <span>Sign Language</span>
+        </h1>
+        <p>
+            Convert Indian Sign Language hand gestures into
+            readable text using webcam-based hand recognition.
+        </p>
+        <a href="#converter" class="main-btn">Start Recognition →</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="hand-icon">🤟</div>
+        <h2>Communication for Everyone</h2>
+        <p>Recognize. Convert. Communicate.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div>
+        <h2>21</h2>
+        <p>Hand landmarks detected</p>
+    </div>
+    <div>
+        <h2>Live</h2>
+        <p>Webcam recognition</p>
+    </div>
+    <div>
+        <h2>ISL</h2>
+        <p>Indian Sign Language</p>
+    </div>
+</section>
+
+<main>
+
+<section class="converter section" id="converter">
+    <div class="section-heading">
+        <p class="tag">LIVE TRANSLATION</p>
+        <h2>Sign Language to Text Converter</h2>
+        <p>Show a trained hand gesture in front of your webcam.</p>
+    </div>
+
+    <div class="workspace">
+
+        <div class="camera-card">
+            <div class="card-heading">
+                <h3>Live Camera</h3>
+                <span id="cameraStatus" class="status">Camera Off</span>
+            </div>
+
+            <div class="camera-area">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="overlay"></canvas>
+                <div id="cameraMessage" class="camera-message">
+                    <span>📷</span>
+                    <p>Camera preview will appear here</p>
+                </div>
+            </div>
+
+            <p id="handStatus" class="hint">
+                Start your camera to detect your hand.
+            </p>
+
+            <div class="camera-buttons">
+                <button id="startCamera" class="primary-btn">
+                    Start Camera
+                </button>
+                <button id="stopCamera" class="secondary-btn">
+                    Stop Camera
+                </button>
+            </div>
+        </div>
+
+        <div class="output-card">
+            <h3>Recognition Result</h3>
+
+            <div class="prediction">
+                <p>Detected Gesture</p>
+                <h1 id="prediction">--</h1>
+                <span id="confidence">Waiting for gesture</span>
+            </div>
+
+            <div class="text-output">
+                <div class="output-heading">
+                    <h3>Converted Text</h3>
+                    <span>YOUR MESSAGE</span>
+                </div>
+
+                <textarea id="outputText"
+                    placeholder="Your recognized signs will appear here..."
+                    readonly></textarea>
+
+                <div class="output-buttons">
+                    <button id="addSpace" class="secondary-btn">
+                        Add Space
+                    </button>
+                    <button id="backspace" class="secondary-btn">
+                        Delete Last
+                    </button>
+                    <button id="clearText" class="danger-btn">
+                        Clear Text
+                    </button>
+                </div>
+
+                <button id="speakText" class="primary-btn full-btn">
+                    🔊 Speak Converted Text
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="training section" id="training">
+    <div class="section-heading">
+        <p class="tag">CUSTOM GESTURE LEARNING</p>
+        <h2>Train Your ISL Gestures</h2>
+        <p>
+            Teach the system what your chosen ISL signs mean.
+            Record examples before starting recognition.
+        </p>
+    </div>
+
+    <div class="training-card">
+        <h3>Step 1: Enter the gesture label</h3>
+
+        <div class="training-form">
+            <input type="text" id="gestureLabel"
+                placeholder="Example: A, B, HELLO, THANK YOU"
+                maxlength="25">
+            <button id="trainGesture" class="primary-btn">
+                Record 20 Samples
+            </button>
+        </div>
+
+        <p id="trainingStatus" class="hint">
+            Start the camera and hold one gesture steadily.
+        </p>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <p id="sampleProgress">0 / 20 samples</p>
+
+        <div class="training-info">
+            <h3>How to train</h3>
+            <ol>
+                <li>Start the webcam.</li>
+                <li>Enter the meaning of a sign.</li>
+                <li>Show that sign clearly in the camera.</li>
+                <li>Click Record 20 Samples.</li>
+                <li>Keep your hand in the same gesture while recording.</li>
+                <li>Repeat for other signs.</li>
+            </ol>
+        </div>
+
+        <div class="trained-section">
+            <div class="trained-heading">
+                <h3>Trained Gestures</h3>
+                <button id="exportData" class="secondary-btn">
+                    Export Data
+                </button>
+            </div>
+
+            <div id="gestureList" class="gesture-list">
+                No gestures trained yet.
+            </div>
+
+            <button id="deleteTraining" class="danger-btn">
+                Delete All Training Data
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="instructions section" id="about">
+    <div class="section-heading">
+        <p class="tag">HOW IT WORKS</p>
+        <h2>About Our Project</h2>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span>📷</span>
+            <h3>Hand Detection</h3>
+            <p>The webcam captures your hand and detects its landmarks.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🧠</span>
+            <h3>Gesture Learning</h3>
+            <p>The system learns gesture patterns from your recorded samples.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>📝</span>
+            <h3>Text Conversion</h3>
+            <p>Recognized gestures are converted into readable text.</p>
+        </div>
+
+        <div class="feature-card">
+            <span>🔊</span>
+            <h3>Speech Output</h3>
+            <p>Read the converted message aloud using text-to-speech.</p>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        <strong>Project note:</strong>
+        This is a trainable ISL gesture-recognition prototype.
+        Its recognition accuracy depends on the examples collected.
+        It is not yet a complete translator for all Indian Sign Language
+        signs, sentences, facial expressions or two-handed movements.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>SignSpeak</h2>
+    <p>Making communication more accessible through technology.</p>
+    <p>© 2026 SignSpeak | College Project</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
